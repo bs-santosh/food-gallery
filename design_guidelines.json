@@ -1,0 +1,158 @@
+{
+  "identity": {
+    "name": "Nocturnal Nourishment",
+    "tone": "Premium, Intimate, Scientific yet Appetizing",
+    "persona": "The Omakase Chef meets the Data Scientist. Precision in data, Art in presentation.",
+    "core_philosophy": "Food is vibrant; the UI should be the shadow that makes it pop. No clinical white screens."
+  },
+  "typography": {
+    "fonts": {
+      "heading": {
+        "family": "Manrope",
+        "weights": ["600", "700"],
+        "usage": "Page titles, Card headers, Meal names",
+        "description": "Modern, semi-geometric, distinct. Avoids the 'default app' look."
+      },
+      "body": {
+        "family": "Inter",
+        "weights": ["400", "500"],
+        "usage": "Paragraphs, Lists, Settings",
+        "description": "Standard readability, keeping the UI invisible."
+      },
+      "data": {
+        "family": "Space Grotesk",
+        "weights": ["500", "700"],
+        "usage": "Calorie counts, Macro percentages, Timer digits",
+        "description": "Technical, tabular, mono-feel for data credibility."
+      }
+    },
+    "scale": {
+      "h1": "text-4xl font-bold tracking-tight",
+      "h2": "text-2xl font-semibold tracking-tight",
+      "h3": "text-xl font-medium",
+      "body": "text-base leading-relaxed",
+      "caption": "text-xs text-muted-foreground uppercase tracking-wider"
+    }
+  },
+  "colors": {
+    "theme": "dark",
+    "palette": {
+      "background": {
+        "main": "#09090b",
+        "card": "#18181b",
+        "modal": "#121212"
+      },
+      "primary": {
+        "default": "#f97316",
+        "hover": "#ea580c",
+        "foreground": "#ffffff",
+        "description": "Zest Orange. Triggers appetite/energy. Used for Primary Actions (Scan, Add)."
+      },
+      "secondary": {
+        "default": "#84cc16",
+        "foreground": "#1a2e05",
+        "description": "Vitality Green. Used for 'Success', 'High Score', 'Healthy Tags'."
+      },
+      "accent": {
+        "default": "#e11d48",
+        "description": "Berry Red. Used for 'Warnings', 'High Sugar', 'Delete'."
+      },
+      "neutral": {
+        "50": "#fafafa",
+        "100": "#f4f4f5",
+        "200": "#e4e4e7",
+        "300": "#d4d4d8",
+        "400": "#a1a1aa",
+        "500": "#71717a",
+        "600": "#52525b",
+        "700": "#3f3f46",
+        "800": "#27272a",
+        "900": "#18181b"
+      }
+    },
+    "gradients": {
+      "primary_glow": "from-orange-500/20 to-transparent",
+      "dark_fade": "from-black/80 via-black/40 to-transparent"
+    }
+  },
+  "layout_strategy": {
+    "grid_system": "Bento Grid",
+    "container_padding": "p-6",
+    "spacing_scale": {
+      "gap_sm": "gap-3",
+      "gap_md": "gap-5",
+      "gap_lg": "gap-8"
+    },
+    "border_radius": {
+      "card": "rounded-2xl",
+      "button": "rounded-full",
+      "input": "rounded-xl"
+    },
+    "safe_area": "Ensure top/bottom padding respects notch/home indicator."
+  },
+  "components": {
+    "cards": {
+      "style": "bg-neutral-900/50 border border-white/5 backdrop-blur-md",
+      "shadow": "shadow-none",
+      "hover": "active:scale-[0.98] transition-transform"
+    },
+    "buttons": {
+      "primary": "bg-orange-500 text-white font-bold h-12 rounded-full shadow-[0_0_20px_rgba(249,115,22,0.3)]",
+      "secondary": "bg-neutral-800 text-neutral-100 font-medium h-12 rounded-full border border-neutral-700",
+      "ghost": "text-neutral-400 hover:text-white"
+    },
+    "navigation": {
+      "type": "Floating Dock",
+      "style": "absolute bottom-8 left-6 right-6 h-16 bg-neutral-900/90 backdrop-blur-xl border border-white/10 rounded-full flex-row items-center justify-around px-4 shadow-2xl",
+      "special_element": "The 'Scan' button should be central, larger, floating slightly above the dock, glowing orange."
+    },
+    "inputs": {
+      "style": "bg-neutral-950/50 border-neutral-800 text-white placeholder-neutral-500 h-14 px-4 rounded-xl focus:border-orange-500/50 focus:ring-1 focus:ring-orange-500/50 transition-all"
+    }
+  },
+  "assets": {
+    "icons": "Lucide React Native (Stroke: 1.5px)",
+    "images": {
+      "hero_meal": {
+        "url": "https://images.pexels.com/photos/32981281/pexels-photo-32981281.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "alt": "Grilled salmon with walnut salad",
+        "usage": "Dashboard 'Last Meal' card background"
+      },
+      "analysis_demo": {
+        "url": "https://images.unsplash.com/photo-1761315600943-d8a5bb0c499f?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxOTB8MHwxfHNlYXJjaHwyfHxnb3VybWV0JTIwZm9vZCUyMHBsYXRlJTIwZGFyayUyMGJhY2tncm91bmQlMjBvdmVyaGVhZHxlbnwwfHx8fDE3NzE4NDAxMDl8MA&ixlib=rb-4.1.0&q=85",
+        "alt": "Grilled chicken salad overhead",
+        "usage": "Analysis Result screen placeholder"
+      },
+      "gallery_sample_1": {
+        "url": "https://images.pexels.com/photos/8131359/pexels-photo-8131359.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "alt": "Fresh berry salad",
+        "usage": "Photo Gallery item"
+      },
+      "user_profile": {
+        "url": "https://images.pexels.com/photos/32882439/pexels-photo-32882439.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "alt": "Fitness enthusiast user",
+        "usage": "Profile screen avatar"
+      }
+    }
+  },
+  "tech_stack_guidelines": {
+    "framework": "React Native (Expo)",
+    "styling": "NativeWind (Tailwind CSS for React Native)",
+    "icons_lib": "lucide-react-native",
+    "navigation_lib": "expo-router",
+    "animation": "react-native-reanimated",
+    "structure_rules": [
+      "Use <View>, <Text>, <Pressable> primitives. DO NOT use <div>, <span>.",
+      "Use className='...' for NativeWind styling.",
+      "Ensure 'safe-area-view' is used for screens to avoid notch overlap."
+    ]
+  },
+  "universal_guidelines": [
+    "Dark colors look good when used independently without gradients. DO NOT use dark colors as gradients.",
+    "Don't make generic centered layouts. Create depth through layered design elements.",
+    "Use generous padding (p-6, p-8) to avoid 'cramped' mobile feel.",
+    "Every interaction needs feedback (opacity change on press, scale down).",
+    "Avoid 'Alert' popups; use custom Toasts/Snackbars (Sonner-like) at the bottom.",
+    "Images must have 'contentFit=\"cover\"' to fill frames beautifully."
+  ]
+}
