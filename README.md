@@ -1,127 +1,129 @@
-# Nocturnal Nourishment - Food Nutrition Analysis App
+# Aahara - AI-Powered Food Nutrition Analysis App
 
-AI-powered food nutrition analysis application that identifies and tags food items from meal photos with nutritional estimates.
+Aahara (meaning "food" in Sanskrit) is an AI-powered food nutrition analysis application that tracks dietary intake through meal photo analysis using Google Gemini Flash.
 
 ## Features
 
-- **AI Food Analysis**: Upload meal photos and get instant AI-powered nutrition breakdown using Google Gemini Flash
-- **Auto-Tagging**: Individual food items are automatically identified and tagged with calories, protein, carbs, and fat
-- **Tag Editing**: Correct or add custom descriptions to any auto-tagged food item
-- **Photo Gallery**: Browse all your uploaded meal photos in a visual grid
-- **Meal Scheduler**: Configure recurring meal schedules with customizable days and times
-- **Meal Reminders**: In-app notifications remind you to upload meal photos at scheduled times
-- **Reward System**: Earn 1 point per photo uploaded, track your level and progress
-- **Authentication**: JWT-based auth with email/password + Google & Facebook social login stubs
-- **Mobile-First Design**: Dark theme UI optimized for food photography
+- **AI Food Analysis**: Upload meal photos for instant AI-powered nutrition breakdown (Google Gemini Flash)
+- **Auto-Tagging**: Food items auto-identified with calories, protein, carbs, fat - fully editable
+- **Daily Tracking**: Calorie and protein progress rings with customizable daily goals
+- **Nutrition Trends**: Interactive charts (7d, 30d, 1y) with calorie and macro breakdown
+- **Food Search**: USDA FoodData Central + 30 seeded common foods + custom food database
+- **Image Compression**: Client-side compression (1200px max, JPEG 85%) without quality loss
+- **Photo Gallery**: Browse uploaded meal photos in visual grid
+- **Meal Scheduler**: Configure recurring schedules with in-app reminders
+- **Reward System**: 1 point per photo, level progression
+- **Authentication**: JWT email/password + Google OAuth2 (configurable) + Facebook stub
+- **Mobile-First Design**: Dark theme with glass-morphism, optimized for food photography
 
 ## Tech Stack
 
-- **Frontend**: React 18, Tailwind CSS, Lucide Icons, React Router v7
-- **Backend**: Python FastAPI, Motor (async MongoDB driver), PyJWT
-- **Database**: MongoDB
-- **AI**: Google Gemini Flash (via Emergent Integrations)
+| Layer | Technology |
+|-------|-----------|
+| Frontend | React 18, Tailwind CSS, Recharts, Lucide Icons |
+| Backend | Node.js 20, Express 4, Mongoose 8 |
+| Proxy | Python FastAPI (Kubernetes bridge) |
+| Database | MongoDB |
+| AI | Google Gemini Flash (via emergentintegrations) |
+| Auth | JWT, Google OAuth2, bcryptjs |
+| External | USDA FoodData Central API |
 
-## Running the Web App
+## Running Locally
 
 ### Prerequisites
-- Node.js 18+ and Yarn
-- Python 3.11+
-- MongoDB running locally
+- Node.js 18+, Python 3.11+, MongoDB
 
-### Backend Setup
+### Backend
 ```bash
 cd backend
-pip install -r requirements.txt
-# Create .env with MONGO_URL, DB_NAME, JWT_SECRET, EMERGENT_LLM_KEY
-uvicorn server:app --host 0.0.0.0 --port 8001 --reload
+npm install
+node seed_foods.js  # Seed 30 common foods
+node index.js       # Starts on port 8002
 ```
 
-### Frontend Setup
+### Frontend
 ```bash
 cd frontend
 yarn install
-# Create .env with REACT_APP_BACKEND_URL=http://localhost:8001
-yarn start
+yarn start  # Starts on port 3000
 ```
 
-## Converting to React Native (Expo) for Mobile
+### Environment Variables
 
-To run this as a native mobile app on iOS/Android:
+**backend/.env:**
+```
+MONGO_URL=mongodb://localhost:27017
+DB_NAME=aahara
+JWT_SECRET=your-secret-key
+EMERGENT_LLM_KEY=your-emergent-key
+GOOGLE_CLIENT_ID=your-google-client-id
+USDA_API_KEY=DEMO_KEY
+```
 
-### 1. Create Expo Project
+**frontend/.env:**
+```
+REACT_APP_BACKEND_URL=http://localhost:8002
+REACT_APP_GOOGLE_CLIENT_ID=your-google-client-id
+```
+
+## Google OAuth2 Setup
+
+1. Go to [Google Cloud Console](https://console.cloud.google.com/)
+2. Create project > APIs & Services > Credentials > OAuth Client ID
+3. Add authorized origins and redirect URIs
+4. Copy Client ID to both `.env` files
+5. App works without OAuth - it's a configurable feature
+
+## Converting to React Native (Expo)
+
+### Create Expo Project
 ```bash
-npx create-expo-app NocturnalNourishment --template blank
-cd NocturnalNourishment
+npx create-expo-app Aahara --template blank
+cd Aahara
 ```
 
-### 2. Install Dependencies
+### Install Dependencies
 ```bash
 npx expo install expo-camera expo-image-picker expo-notifications
-npx expo install @react-navigation/native @react-navigation/bottom-tabs @react-navigation/stack
+npx expo install @react-navigation/native @react-navigation/bottom-tabs
 npx expo install react-native-screens react-native-safe-area-context
 npx expo install lucide-react-native react-native-svg
-npx expo install expo-secure-store
-npx expo install nativewind tailwindcss
+npx expo install expo-secure-store nativewind tailwindcss
 ```
 
-### 3. Port Components
-- Replace `<div>` with `<View>`, `<span>/<p>` with `<Text>`, `<button>` with `<Pressable>`
-- Replace `localStorage` with `expo-secure-store`
-- Replace `<input type="file">` with `expo-image-picker` for photo capture
-- Replace `react-router-dom` with `@react-navigation`
-- Replace browser notifications with `expo-notifications`
-
-### 4. Running on Emulators
-
-**iOS Simulator (macOS only):**
+### Running on Emulators
 ```bash
-npx expo start --ios
+npx expo start --ios      # iOS Simulator (macOS)
+npx expo start --android  # Android Emulator
+npx expo start            # Physical device (scan QR)
 ```
 
-**Android Emulator:**
-```bash
-# Start Android emulator first via Android Studio
-npx expo start --android
-```
+## Documentation
 
-**Physical Device:**
-```bash
-npx expo start
-# Scan QR code with Expo Go app
-```
+- `documentation/architecture.docx` - Full architecture document (Word format)
+- `documentation/prompts.txt` - All AI prompts used in the application
+- `documentation/generate_architecture.py` - Script to regenerate docs
 
-### 5. Building for Distribution
-```bash
-# iOS
-eas build --platform ios
-
-# Android
-eas build --platform android
-```
-
-## API Endpoints
+## API Endpoints (24 total)
 
 | Method | Endpoint | Description |
 |--------|----------|-------------|
-| POST | /api/auth/register | Register new user |
-| POST | /api/auth/login | Login with email/password |
-| POST | /api/auth/social-login | Social login stub (Google/Facebook) |
-| GET | /api/auth/me | Get current user profile |
-| POST | /api/photos/upload | Upload meal photo (base64) |
-| GET | /api/photos | List user's photos |
-| GET | /api/photos/:id | Get single photo |
-| POST | /api/photos/:id/analyze | AI analyze photo |
-| PUT | /api/photos/:id/tags | Update food tags |
+| GET | /api/health | Health check |
+| POST | /api/auth/register | Register |
+| POST | /api/auth/login | Login |
+| POST | /api/auth/google | Google OAuth2 |
+| POST | /api/auth/social-login | Facebook stub |
+| GET | /api/auth/me | Current user |
+| POST | /api/photos/upload | Upload photo |
+| GET | /api/photos | List photos |
+| POST | /api/photos/:id/analyze | AI analyze |
+| PUT | /api/photos/:id/tags | Edit tags |
 | DELETE | /api/photos/:id | Delete photo |
-| GET | /api/schedules | List meal schedules |
-| POST | /api/schedules | Create schedule |
-| PUT | /api/schedules/:id | Update schedule |
-| DELETE | /api/schedules/:id | Delete schedule |
-| GET | /api/rewards | Get points and history |
-| PUT | /api/profile | Update user profile |
-
-## Social Login (Stubs)
-
-The Google and Facebook login buttons simulate OAuth flow using stub tokens. In production:
-- Replace with actual OAuth2 flows using `expo-auth-session`
-- Verify tokens server-side with Google/Facebook APIs
+| GET/POST/PUT/DELETE | /api/schedules | Schedule CRUD |
+| GET | /api/rewards | Points & history |
+| PUT | /api/profile | Update profile |
+| GET | /api/tracking/daily | Daily intake |
+| PUT | /api/tracking/goals | Set goals |
+| GET | /api/tracking/trends | Trend data |
+| GET | /api/foods/search | Search foods |
+| GET/POST | /api/foods/custom | Custom foods |
