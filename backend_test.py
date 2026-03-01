@@ -7,13 +7,14 @@ import base64
 import time
 from datetime import datetime
 
-class NocturnalNourishmentAPITester:
+class AaharaAPITester:
     def __init__(self, base_url="https://4db7d730-9818-45a5-8ccf-5579d1c89ae9.preview.emergentagent.com"):
         self.base_url = base_url
         self.token = None
         self.user_id = None
         self.test_photo_id = None
         self.test_schedule_id = None
+        self.test_custom_food_id = None
         self.tests_run = 0
         self.tests_passed = 0
         self.failed_tests = []
