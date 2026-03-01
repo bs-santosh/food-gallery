@@ -108,9 +108,25 @@ const createToken = (userId) => jwt.sign({ sub: userId }, JWT_SECRET, { expiresI
 // ---- Gemini Analysis Helper ----
 function analyzeFood(imageBase64) {
   return new Promise((resolve, reject) => {
-    const proc = spawn('/root/.venv/bin/python3', ['analyze.py'], { 
+    const proc = spawn('/root/.venv/bin/python3', ['-c', `
+import sys, json, asyncio, os
+os.environ['EMERGENT_LLM_KEY'] = '${process.env.EMERGENT_LLM_KEY || ''}'
+from emergentintegrations.llm.chat import LlmChat, UserMessage, ImageContent
+async def analyze():
+    chat = LlmChat(
+        api_key=os.environ.get('EMERGENT_LLM_KEY'),
+        session_id='food-' + os.urandom(8).hex(),
+        system_message='You are a food nutrition analyst. Analyze food photos and identify individual food items with estimated nutritional content. Always respond with ONLY a valid JSON array. Each object must have: name (string), description (string), calories (number), protein (number in grams), carbs (number in grams), fat (number in grams), fiber (number in grams).'
+    ).with_model('gemini', 'gemini-3-flash-preview')
+    data = json.loads(sys.stdin.read())
+    ic = ImageContent(image_base64=data['image'])
+    msg = UserMessage(text='Analyze this food plate photo. Identify each distinct food item and estimate nutritional content. Return ONLY a JSON array.', file_contents=[ic])
+    r = await chat.send_message(msg)
+    print(r)
+asyncio.run(analyze())
+`], {
       cwd: path.join(__dirname),
-      env: { ...process.env }
+      env: { ...process.env, PYTHONPATH: '/root/.venv/lib/python3.11/site-packages' }
     });
     let stdout = '';
     let stderr = '';
@@ -121,12 +137,7 @@ function analyzeFood(imageBase64) {
       resolve(stdout.trim());
     });
     proc.on('error', (err) => reject(err));
-    const prompt =
-      'You are a food nutrition analyst. Analyze food photos and identify individual food items with estimated nutritional content. ' +
-      'Always respond with ONLY a valid JSON array. Each object must have: name (string), description (string), calories (number), ' +
-      'protein (number in grams), carbs (number in grams), fat (number in grams), fiber (number in grams). ' +
-      'Example: [{"name":"Grilled Chicken","description":"Grilled chicken breast, about 150g","calories":165,"protein":31,"carbs":0,"fat":3.6,"fiber":0}]';
-    proc.stdin.write(JSON.stringify({ image: imageBase64, prompt }));
+    proc.stdin.write(JSON.stringify({ image: imageBase64 }));
     proc.stdin.end();
   });
 }
