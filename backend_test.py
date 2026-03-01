@@ -268,19 +268,81 @@ class AaharaAPITester:
         success, data, _ = self.run_test("Get Rewards", "GET", "/api/rewards", 200)
         return success and 'total_points' in data and 'history' in data
 
-    def test_update_profile(self):
-        """Test updating user profile"""
+    def test_daily_tracking(self):
+        """Test daily tracking endpoint"""
         if not self.token:
-            self.log_test("Update Profile", False, "No auth token available")
+            self.log_test("Daily Tracking", False, "No auth token available")
             return False
             
-        profile_data = {
-            "name": f"Updated Test User {int(time.time())}",
-            "email": f"updated{int(time.time())}@example.com"
+        today_date = "2026-01-01"
+        success, data, _ = self.run_test("Daily Tracking", "GET", f"/api/tracking/daily?date={today_date}", 200)
+        return success and 'date' in data and 'calories' in data
+
+    def test_update_goals(self):
+        """Test updating daily goals"""
+        if not self.token:
+            self.log_test("Update Goals", False, "No auth token available")
+            return False
+            
+        goals_data = {
+            "daily_calorie_goal": 2500,
+            "daily_protein_goal": 60
         }
         
-        success, data, _ = self.run_test("Update Profile", "PUT", "/api/profile", 200, profile_data)
-        return success and 'name' in data
+        success, data, _ = self.run_test("Update Goals", "PUT", "/api/tracking/goals", 200, goals_data)
+        return success and 'daily_calorie_goal' in data
+
+    def test_trends(self):
+        """Test trends endpoint"""
+        if not self.token:
+            self.log_test("Trends", False, "No auth token available")
+            return False
+            
+        success, data, _ = self.run_test("Trends", "GET", "/api/tracking/trends?period=week", 200)
+        return success and 'data' in data and 'period' in data
+
+    def test_food_search(self):
+        """Test food search endpoint"""
+        if not self.token:
+            self.log_test("Food Search", False, "No auth token available")
+            return False
+            
+        success, data, _ = self.run_test("Food Search", "GET", "/api/foods/search?q=chicken", 200)
+        return success and 'usda' in data and 'custom' in data
+
+    def test_get_custom_foods(self):
+        """Test getting custom foods list"""
+        if not self.token:
+            self.log_test("Get Custom Foods", False, "No auth token available")
+            return False
+            
+        success, data, _ = self.run_test("Get Custom Foods", "GET", "/api/foods/custom", 200)
+        return success and isinstance(data, list)
+
+    def test_add_custom_food(self):
+        """Test adding custom food"""
+        if not self.token:
+            self.log_test("Add Custom Food", False, "No auth token available")
+            return False
+            
+        food_data = {
+            "name": "Test Food Item",
+            "description": "A test custom food item",
+            "calories": 100,
+            "protein": 10,
+            "carbs": 20,
+            "fat": 5,
+            "fiber": 3,
+            "serving_size": "100g",
+            "category": "test"
+        }
+        
+        success, data, _ = self.run_test("Add Custom Food", "POST", "/api/foods/custom", 200, food_data)
+        
+        if success and 'food_id' in data:
+            self.test_custom_food_id = data['food_id']
+            return True
+        return False
 
     def run_all_tests(self):
         """Run all API tests"""
