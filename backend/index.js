@@ -108,7 +108,10 @@ const createToken = (userId) => jwt.sign({ sub: userId }, JWT_SECRET, { expiresI
 // ---- Gemini Analysis Helper ----
 function analyzeFood(imageBase64) {
   return new Promise((resolve, reject) => {
-    const proc = spawn('/root/.venv/bin/python3', ['analyze.py'], { cwd: path.join(__dirname) });
+    const proc = spawn('/root/.venv/bin/python3', ['analyze.py'], { 
+      cwd: path.join(__dirname),
+      env: { ...process.env }
+    });
     let stdout = '';
     let stderr = '';
     proc.stdout.on('data', (d) => (stdout += d));
