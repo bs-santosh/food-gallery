@@ -429,7 +429,7 @@ class AaharaAPITester:
 
 
 def main():
-    tester = NocturnalNourishmentAPITester()
+    tester = AaharaAPITester()
     
     try:
         tester.run_all_tests()
