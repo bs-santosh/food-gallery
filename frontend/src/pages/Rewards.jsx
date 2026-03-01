@@ -3,6 +3,7 @@ import { useAuth } from '../context/AuthContext';
 import { api } from '../services/api';
 import { Award, Camera, TrendingUp, Star } from 'lucide-react';
 
+// Aahara Rewards
 export default function Rewards() {
   const { user } = useAuth();
   const [rewards, setRewards] = useState({ total_points: 0, history: [] });

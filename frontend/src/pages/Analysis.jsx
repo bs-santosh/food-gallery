@@ -76,6 +76,7 @@ function TagCard({ tag, index, editing, onUpdate, onDelete }) {
   );
 }
 
+// Aahara - Food Analysis Page
 export default function Analysis() {
   const { id } = useParams();
   const navigate = useNavigate();

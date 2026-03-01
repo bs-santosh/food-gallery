@@ -103,6 +103,7 @@ function ScheduleModal({ schedule, onClose, onSave }) {
   );
 }
 
+// Aahara Meal Scheduler
 export default function Scheduler() {
   const [schedules, setSchedules] = useState([]);
   const [loading, setLoading] = useState(true);
