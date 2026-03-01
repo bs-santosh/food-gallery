@@ -2,9 +2,6 @@ import sys
 import json
 import asyncio
 import os
-from dotenv import load_dotenv
-
-load_dotenv()
 
 
 async def analyze(image_base64, prompt):
