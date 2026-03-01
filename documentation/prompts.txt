@@ -1,0 +1,62 @@
+# Aahara - AI Prompts Documentation
+# This file contains all AI prompts used in the application
+
+## 1. Food Photo Analysis Prompt (Gemini Flash)
+### System Prompt:
+You are a food nutrition analyst. Analyze food photos and identify individual food items with estimated nutritional content. Always respond with ONLY a valid JSON array. Each object must have: name (string), description (string), calories (number), protein (number in grams), carbs (number in grams), fat (number in grams), fiber (number in grams). Example: [{"name":"Grilled Chicken","description":"Grilled chicken breast, about 150g","calories":165,"protein":31,"carbs":0,"fat":3.6,"fiber":0}]
+
+### User Prompt:
+Analyze this food plate photo. Identify each distinct food item visible and estimate its nutritional content per visible serving. Return ONLY a JSON array, no markdown, no explanation.
+
+### Notes:
+- Model: Google Gemini 3 Flash Preview (gemini-3-flash-preview)
+- Input: Base64 encoded image via ImageContent
+- Expected Output: JSON array of food items with nutritional data
+- Integration: emergentintegrations Python library with Emergent LLM Key
+- Fallback: If JSON parsing fails, creates a single "Unidentified Food" tag
+
+## 2. Image Processing Pipeline
+### Compression (Frontend):
+- Images are compressed client-side before upload using Canvas API
+- Max dimensions: 1200x1200 pixels
+- JPEG quality: 0.85
+- This reduces ~5MB photos to ~200KB while maintaining visual quality
+
+### Analysis Flow:
+1. User uploads photo -> compressed to base64
+2. Photo stored in MongoDB (base64)
+3. POST /api/photos/{id}/analyze triggers Gemini analysis
+4. Node.js backend calls Python analyze.py via child_process
+5. Python uses emergentintegrations to send image to Gemini Flash
+6. Response parsed as JSON array of food tags
+7. Tags stored in MongoDB photo document
+
+## 3. Food Search (USDA FoodData Central)
+### API Endpoint:
+GET https://api.nal.usda.gov/fdc/v1/foods/search
+### Parameters:
+- api_key: USDA API key (DEMO_KEY for testing)
+- query: Search term
+- dataType: Survey (FNDDS)
+- pageSize: 10
+
+### Nutrient Mapping:
+- Energy -> calories
+- Protein -> protein
+- Carbohydrate, by difference -> carbs
+- Total lipid (fat) -> fat
+- Fiber, total dietary -> fiber
+
+## 4. Google OAuth2 Flow
+### Flow Type: Credential (id_token) via @react-oauth/google
+1. Frontend: GoogleLogin component shows consent screen
+2. User authorizes -> receives credential (JWT id_token)
+3. Frontend sends credential to POST /api/auth/google
+4. Backend verifies id_token using google-auth-library
+5. Extracts: email, name, picture, sub (Google user ID)
+6. Creates/finds user -> returns app JWT
+
+### Required Configuration:
+- GOOGLE_CLIENT_ID in both frontend/.env and backend/.env
+- Authorized Origins in Google Cloud Console
+- Authorized Redirect URIs in Google Cloud Console
