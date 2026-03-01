@@ -344,9 +344,22 @@ class AaharaAPITester:
             return True
         return False
 
+    def test_update_profile(self):
+        """Test updating user profile"""
+        if not self.token:
+            self.log_test("Update Profile", False, "No auth token available")
+            return False
+            
+        profile_data = {
+            "name": f"Updated Test User {int(time.time())}"
+        }
+        
+        success, data, _ = self.run_test("Update Profile", "PUT", "/api/profile", 200, profile_data)
+        return success and 'name' in data
+
     def run_all_tests(self):
         """Run all API tests"""
-        print("🚀 Starting Nocturnal Nourishment API Testing")
+        print("🚀 Starting Aahara API Testing")
         print(f"🔗 Testing API at: {self.base_url}")
         print("-" * 60)
 
@@ -380,6 +393,16 @@ class AaharaAPITester:
         # Test rewards and profile
         self.test_get_rewards()
         self.test_update_profile()
+        
+        # Test tracking and goals
+        self.test_daily_tracking()
+        self.test_update_goals()
+        self.test_trends()
+        
+        # Test food search and custom foods
+        self.test_food_search()
+        self.test_get_custom_foods()
+        self.test_add_custom_food()
         
         # Clean up - delete test photo at the end
         if self.test_photo_id:
